@@ -13,7 +13,7 @@ def _make_entry() -> Entry:
     return Entry(
         id=1,
         source_id=7,
-        chapter_path="中国近代史 > 骨架核心",
+        chapter_path="English Vocabulary > 骨架核心",
         title="1840 鸦片战争 → 1842《南京条约》",
         body="核心：中国开始沦为半殖民地半封建社会。",
         raw=raw,
@@ -33,7 +33,7 @@ def test_parse_cards_json_tolerant_fences() -> None:
                     "front": "鸦片战争的影响？",
                     "back": "中国开始沦为半殖民地半封建社会。",
                     "source_excerpt": "核心：中国开始沦为半殖民地半封建社会。",
-                    "tags": ["近代史"],
+                    "tags": ["vocabulary"],
                 }
             ],
             ensure_ascii=False,
@@ -78,7 +78,7 @@ def test_generate_with_fake_llm_attaches_source() -> None:
                 "front": "1840年鸦片战争后签订了什么条约？",
                 "back": "《南京条约》（中国开始沦为半殖民地半封建社会）。",
                 "source_excerpt": "1840 鸦片战争 → 1842《南京条约》",
-                "tags": ["近代史", "条约"],
+                "tags": ["vocabulary", "条约"],
             }
         ]
         return json.dumps(payload, ensure_ascii=False), {"total_tokens": 123}

@@ -30,7 +30,7 @@ pytest
 ### 1. 导入 Markdown 笔记
 
 ```bash
-recalldeck --db recalldeck.db import notes.md --deck "中国近代史" --home self --description "核心脉络"
+recalldeck --db recalldeck.db import notes.md --deck "English Vocabulary" --home self --description "核心脉络"
 ```
 
 - `--deck`：目标牌组名称（若已存在则复用）。
@@ -42,7 +42,7 @@ recalldeck --db recalldeck.db import notes.md --deck "中国近代史" --home se
 ### 2. 生成待审核草稿卡片
 
 ```bash
-recalldeck --db recalldeck.db cards generate --deck "中国近代史" --out review.md --limit 10
+recalldeck --db recalldeck.db cards generate --deck "English Vocabulary" --out review.md --limit 10
 ```
 
 - 制卡模型二选一：OpenAI 兼容 API（环境变量 `RECALLDECK_API_BASE` / `RECALLDECK_API_KEY` / `RECALLDECK_MODEL`，DeepSeek/讯飞星火 MaaS/OpenAI/本地 Ollama 均可），或本地辅助脚本（`RECALLDECK_HELPER`，stdin 收 prompt、stdout 出 JSON `{content, usage}`）。
@@ -64,7 +64,7 @@ recalldeck --db recalldeck.db cards approve review.md
 ### 4. 本地复习（FSRS 调度）
 
 ```bash
-recalldeck --db recalldeck.db review --deck "中国近代史" --limit 20
+recalldeck --db recalldeck.db review --deck "English Vocabulary" --limit 20
 ```
 
 仅抽取状态为 `approved` 且已到期（`due_at <= now` 或为空）的卡片。
@@ -76,7 +76,7 @@ recalldeck --db recalldeck.db review --deck "中国近代史" --limit 20
 ### 5. 导出 Anki 牌组（.apkg）
 
 ```bash
-recalldeck --db recalldeck.db export --deck "中国近代史" output.apkg
+recalldeck --db recalldeck.db export --deck "English Vocabulary" output.apkg
 ```
 
 仅导出 `approved` 状态的卡片。若牌组下没有已批准卡片，命令会返回错误。
@@ -85,7 +85,7 @@ recalldeck --db recalldeck.db export --deck "中国近代史" output.apkg
 
 ```bash
 recalldeck --db recalldeck.db stats
-recalldeck --db recalldeck.db stats --deck "中国近代史"
+recalldeck --db recalldeck.db stats --deck "English Vocabulary"
 ```
 
 ## 设计说明

@@ -5,7 +5,7 @@ from recalldeck.models import Card, CardType, Deck, Home, ReviewStatus
 
 
 def test_anki_export_writes_zip_apkg(tmp_path) -> None:
-    deck = Deck(id=1, name="中国近代史", description="测试牌组", home=Home.ANKI)
+    deck = Deck(id=1, name="English Vocabulary", description="测试牌组", home=Home.ANKI)
     cards = [
         Card(
             id=1,
